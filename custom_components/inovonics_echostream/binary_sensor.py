@@ -54,7 +54,9 @@ class Connectivity(InovonicsEntity, BinarySensorEntity):
 
 class StatusPoint(InovonicsEntity, BinarySensorEntity):
     def __init__(self, runtime, uid, suffix, point):
-        super().__init__(runtime, uid, suffix, point["name"])
+        # Entity suffixes count from one, so protocol bit 4 is STAT0.5.
+        name = "Supervision Check-in/Idle" if suffix == "STAT0.5" else point["name"]
+        super().__init__(runtime, uid, suffix, name)
         if point["class"]:
             self._attr_device_class = BinarySensorDeviceClass(point["class"])
 
